@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.7.0](https://github.com/idanarye/nvim-impairative/compare/v0.6.1...v0.7.0) (2026-12-10)
+
+
+### ⚠ BREAKING CHANGES
+
+* Put the C (un)escape operations behind a `map_c_escape_operations` (default false) setting
+
+### Features
+
+* Put the C (un)escape operations behind a `map_c_escape_operations` (default false) setting ([123bf2e](https://github.com/idanarye/nvim-impairative/commit/123bf2e00404ff02847db773b8221e0f71399c90))
+
 ## [0.6.1](https://github.com/idanarye/nvim-impairative/compare/v0.6.0...v0.6.1) (2026-06-21)
 
 
