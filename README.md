@@ -317,6 +317,7 @@ Impairative's version of the keymaps has several differences from unimpaired's b
 * Impairative does not implement unimpaired's paste-related keymaps, because in Neovim the `'paste'` option is obsolete.
 * unimpaired's `[n` and `]n` work as a text object when used after an operator. Imerative's version of them works as one would expect - regular motions.
 * Impairative, unlike unimpaired, has a `[N` and `]N` version that jumps to the first and last conflict markers.
+* unimpaired defined `[C` and `]C` to (un)escape C strings. Because this conflicts with Neovim's keymaps for jumping between multiple cursors, Impairative gatekeeps this behind the `map_c_escape_operations` setting which defaults to false.
 
 [BETTER-N](https://github.com/jonatan-branting/nvim-better-n) INTEGRATION
 -------------------------------------------------------------------------

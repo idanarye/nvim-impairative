@@ -1,5 +1,7 @@
+---@param args ImpairativeSetupArgs
 return function(args)
     local impairative = require'impairative'
+    local args = args or {}
 
     impairative.toggling {
         enable = '[o',
@@ -86,11 +88,11 @@ return function(args)
         messages = {[true] = ':set cursorline cursorcolumn', [false] = ':set nocursorline nocursorcolumn'},
     }
 
-    impairative.operations {
+    local op = impairative.operations {
         backward = '[',
         forward = ']',
     }
-    :command_pair {
+    op:command_pair {
         key = 'a',
         backward = 'previous',
         forward = 'next',
@@ -252,11 +254,14 @@ return function(args)
         backward = require'impairative.helpers'.encode_string,
         forward = require'impairative.helpers'.decode_string,
     }
-    :text_manipulation {
-        key = 'C',
-        line_key = true,
-        desc = '{escape|unescape} strings (C escape rules)',
-        backward = require'impairative.helpers'.encode_string,
-        forward = require'impairative.helpers'.decode_string,
-    }
+
+    if args.map_c_escape_operations then
+        op:text_manipulation {
+            key = 'C',
+            line_key = true,
+            desc = '{escape|unescape} strings (C escape rules)',
+            backward = require'impairative.helpers'.encode_string,
+            forward = require'impairative.helpers'.decode_string,
+        }
+    end
 end

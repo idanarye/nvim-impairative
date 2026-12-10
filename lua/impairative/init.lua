@@ -12,6 +12,7 @@ local M = {}
 ---@field replicate_unimpaired? boolean Create (almost) the same mappings vim-unimpaired creates
 ---@field better_n? ImpairativeBetterNArgs Settings for better-n
 ---@field show_toggle_message? boolean Show message when toggling or not
+---@field map_c_escape_operations? boolean When replicating unimpaired, map `[C` and `]C` (un)escape C strings (conflicts with multi-cursor jump)
 local ImpairativeSetupArgs
 
 ---@class ImpairativeBetterNArgs
