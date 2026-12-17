@@ -231,7 +231,20 @@ end
 
 function M.decode_string(text)
     local it = vim.gsplit(text, [=[\]=])
-    local parts = table.pack(it())
+
+    -- `table.pack` may not be implemented: LuaJIT (which Neovim is often built
+    -- with) may implement it, but Neovim only promises Lua 5.1 (see `:h
+    -- lua-compat`) which does not implement `table.pack`. Hence, provide a
+    -- fallback implementation.
+    local pack = table.pack
+        or function(...)
+            return {
+                n = select('#', ...),
+                ...,
+            }
+        end
+
+    local parts = pack(it())
 
     local function add(part)
         if part then
